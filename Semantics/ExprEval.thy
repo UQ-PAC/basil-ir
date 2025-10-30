@@ -147,11 +147,13 @@ fun prim_bop
   | IntGT  
   | IntGE  *)
 
+
+(* To  be extended to a stack of proc-states (for registers and locals)  *)
 record EvalState =
-  registers :: "string \<rightharpoonup> primval"
-  locals :: "string \<rightharpoonup> primval"
-  mems :: "string \<rightharpoonup> primval"
-  fns :: "string \<Rightarrow> primval list \<Rightarrow> primval option"
+   registers :: "string \<rightharpoonup> primval"
+   locals :: "string \<rightharpoonup> primval"
+   mems :: "mem \<Rightarrow> primval option \<rightharpoonup> primval"
+   fns :: "string \<Rightarrow> primval list \<rightharpoonup> primval"
 
 definition bind_option :: "'a option \<Rightarrow> ('a \<Rightarrow> 'b option) \<Rightarrow> 'b option"
   where "bind_option a f \<equiv> case a of Some v \<Rightarrow> f v | _ \<Rightarrow> None"
@@ -178,5 +180,10 @@ fun eval_expr
   | "eval_expr \<sigma> (Bop op e1 e2) =
       bind_option (eval_expr \<sigma> e1) (\<lambda>v1.
         bind_option (eval_expr \<sigma> e2) (prim_bop op v1))"
+
+  | "eval_expr \<sigma> (MapLoad m e end n) = (mems \<sigma> m (eval_expr \<sigma> e) )"
+
+  | "eval_expr \<sigma> (FnCall f plist t) = None"        (* ? *)
+  | "eval_expr \<sigma> (BVSExt v va) = None"             (* ? *)
 
 end

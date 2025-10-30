@@ -32,6 +32,6 @@ datatype expr =
   | Uop unop expr
   | Bop binop expr expr
   | FnCall string "expr list" type 
-  | MapLoad mem expr endian nat
+  | MapLoad mem expr endian nat 
 
 end

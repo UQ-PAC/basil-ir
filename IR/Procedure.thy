@@ -6,9 +6,10 @@ section \<open>Immutable Procedure\<close>
 
 datatype proc =
   Procedure (name: string)
-            (address: "nat option")
+            (address: "nat option")             (* label *)
             (entryBlock: "block option")
             (returnBlock: "block option")
-            (blocks: "block set")
+            (flow: "nat \<Rightarrow> block")     (* edges from blocklabel to next block *)
+           
 
 end
